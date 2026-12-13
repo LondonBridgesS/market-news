@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MPLS · Market Pulse Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Command line -->
+  <div class="cmdbar">
+    <span class="logo">MPLS</span>
+    <span class="cmd"><span class="prompt">&gt;</span> <span id="cmd-text">BRIEF</span> <span class="go">&lt;GO&gt;</span><span class="caret">█</span></span>
+    <span class="clocks">
+      <span>SIN <b id="clk-sgt">--:--:--</b></span>
+      <span>NY <b id="clk-ny">--:--:--</b></span>
+      <span>LDN <b id="clk-ldn">--:--:--</b></span>
+      <span id="mkt-status" class="status">--</span>
+    </span>
+  </div>
+
+  <!-- Function keys -->
+  <nav class="fkeys">
+    <a href="#p-mon" data-cmd="MON"><b>F1</b> MONITOR</a>
+    <a href="#p-brief" data-cmd="BRIEF"><b>F2</b> BRIEF</a>
+    <a href="#p-sect" data-cmd="SECT"><b>F3</b> SECTORS</a>
+    <a href="#p-whale" data-cmd="WHALE"><b>F4</b> WHALES</a>
+    <a href="#p-cafe" data-cmd="CAFE"><b>F5</b> COFFEE</a>
+    <span class="spacer"></span>
+    <label class="hist">HIST <select id="history" aria-label="Past briefs"></select></label>
+    <span id="updated" class="dim"></span>
+  </nav>
+
+  <!-- Ticker tape -->
+  <div class="tape"><div class="tape-inner" id="tape"></div></div>
+
+  <div id="sample-banner" class="banner" hidden>
+    ** SAMPLE DATA **  The first live brief replaces this when the bot runs.
+  </div>
+
+  <main class="grid">
+    <section class="panel" id="p-mon">
+      <header><span class="num">1)</span> MARKET MONITOR <span class="dim">FUT · RATES · FX · CMDTY</span></header>
+      <table class="tbl">
+        <thead><tr><th>TICKER</th><th>LAST</th><th>CHG</th><th class="sp">20D</th></tr></thead>
+        <tbody id="monitor"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="p-brief">
+      <header><span class="num">2)</span> MARKET PULSE <span class="dim" id="edition"></span></header>
+      <p id="pulse" class="txt"></p>
+      <div class="sub">ECO · US CALENDAR (SGT)</div>
+      <ul id="calendar" class="eco"></ul>
+    </section>
+
+    <section class="panel" id="p-watch">
+      <header><span class="num">3)</span> WATCHLIST</header>
+      <table class="tbl">
+        <thead><tr><th>TICKER</th><th>LAST</th><th>CHG</th><th class="sp">20D</th></tr></thead>
+        <tbody id="watchlist"></tbody>
+      </table>
+      <p id="watch-text" class="txt small"></p>
+    </section>
+
+    <section class="panel cafe" id="p-cafe">
+      <header><span class="num">4)</span> <span id="cafe-title">COFFEE TIME</span> <span class="dim">THINK PIECE</span></header>
+      <div id="coffee"></div>
+    </section>
+
+    <section class="panel span2" id="p-world">
+      <header><span class="num">5)</span> WORLD SITUATION</header>
+      <p id="world" class="txt"></p>
+    </section>
+
+    <section class="panel wide" id="p-sect">
+      <header><span class="num">6)</span> SECTOR WATCH</header>
+      <div class="sectors" id="sectors"></div>
+    </section>
+
+    <section class="panel wide" id="p-whale">
+      <header><span class="num">7)</span> INSIDER / WHALE MONITOR <span class="dim" id="whale-updated"></span></header>
+      <table class="tbl feed">
+        <thead><tr><th>FILED</th><th>TYPE</th><th>TICKER</th><th class="left">DETAIL</th><th>SRC</th></tr></thead>
+        <tbody id="whales"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    SRC: YAHOO FINANCE (DELAYED) · GOOGLE NEWS · SEC EDGAR · SUMMARIES: GEMINI · NOT FINANCIAL ADVICE
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

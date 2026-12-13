@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+#  Market Pulse — settings. Edit this file to change what the
+#  bot follows. No code changes needed.
+# ─────────────────────────────────────────────────────────────
+
+# Google AI Studio model name. If Google retires it, swap in the
+# current "Flash" model name shown at https://aistudio.google.com
+gemini_model: gemini-2.5-flash
+
+# Numbers shown at the top of every brief (label: Yahoo symbol)
+markets:
+  futures:
+    NQ: "NQ=F"
+    ES: "ES=F"
+    YM: "YM=F"
+    RTY: "RTY=F"
+  macro:
+    VIX: "^VIX"
+    US10Y: "^TNX"        # yield, change shown in basis points
+    DXY: "DX-Y.NYB"
+    Gold: "GC=F"
+    Silver: "SI=F"
+    Oil: "CL=F"
+  watchlist:
+    VOO: "VOO"
+    QQQ: "QQQ"
+    SCHD: "SCHD"
+    XBI: "XBI"
+    CRWD: "CRWD"
+    NET: "NET"
+    IBM: "IBM"
+
+# Each sector becomes its own short Telegram message (skipped if quiet)
+sectors:
+  tech_ai:
+    title: "🤖 Tech & AI / Semis"
+    news: ["AI stocks", "semiconductor stocks Nvidia", "SK Hynix"]
+  cyber:
+    title: "🔐 Cybersecurity & Data Security"
+    news: ["cybersecurity stocks", "CrowdStrike OR Cloudflare", "major data breach"]
+  biotech:
+    title: "🧬 Healthcare & Biotech"
+    news: ["biotech stocks XBI", "FDA approval"]
+  energy:
+    title: "🛢️ Energy & Commodities"
+    news: ["oil prices", "gold price", "silver price"]
+  rates:
+    title: "🏦 Rates, Fed & Dollar"
+    news: ["Federal Reserve", "Treasury yields", "US dollar index"]
+
+world_news: ["geopolitics markets", "global economy", "trade tariffs", "world news"]
+
+# Whale / insider tracker
+whales:
+  insider_tickers: [CRWD, NET, IBM]   # SEC Form 4 + 5%-stake filings
+  min_sale_usd: 1000000               # only ping insider SALES above this
+  lookback_days: 3
+  max_alerts_per_run: 8
+  volume_tickers: [VOO, QQQ, SCHD, XBI, CRWD, NET, IBM]
+  volume_multiple: 2.0                # ping when today's volume ≥ 2× 20-day avg

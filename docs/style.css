@@ -1,0 +1,110 @@
+/* Terminal theme: black, amber, dense. */
+:root {
+  --bg: #000; --panel: #050505; --line: #2a2a2a;
+  --amber: #ffa028; --amber-dim: #b36b10; --text: #e8e8e8; --dim: #8a8a8a;
+  --up: #1ee05a; --down: #ff3b3b; --hdr: #0b2a66; --hdr-text: #fff; --yellow: #ffe94d; --cyan: #4fd8ff;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 var(--mono); }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.dim { color: var(--dim); } .small { font-size: 12px; }
+.up { color: var(--up); } .down { color: var(--down); }
+
+/* Command bar */
+.cmdbar { display: flex; align-items: center; gap: 14px; padding: 6px 12px; background: #111;
+  border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.logo { background: var(--amber); color: #000; font-weight: 700; padding: 1px 8px; letter-spacing: 2px; }
+.cmd { flex: 1; color: var(--yellow); font-weight: 600; min-width: 160px; }
+.prompt { color: var(--amber); }
+.go { color: #000; background: var(--yellow); padding: 0 4px; margin-left: 4px; font-size: 11px; }
+.caret { color: var(--amber); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+.clocks { display: flex; gap: 16px; color: var(--dim); }
+.clocks b { color: var(--amber); font-weight: 600; }
+.status { padding: 0 6px; font-weight: 700; }
+.status.open { background: var(--up); color: #000; }
+.status.closed { background: #3a0000; color: var(--down); }
+
+/* Function keys */
+.fkeys { display: flex; align-items: center; gap: 4px; padding: 4px 8px; background: #000;
+  border-bottom: 1px solid var(--line); flex-wrap: wrap; position: sticky; top: 0; z-index: 3; }
+.fkeys a { color: var(--text); background: #1a1a1a; padding: 2px 8px; border: 1px solid #333; font-size: 12px; }
+.fkeys a b { color: #000; background: var(--amber); padding: 0 4px; margin-right: 4px; }
+.fkeys a:hover { background: var(--hdr); text-decoration: none; }
+.spacer { flex: 1; }
+.hist { color: var(--dim); font-size: 12px; }
+select { background: #000; color: var(--amber); border: 1px solid var(--amber-dim); font: 12px var(--mono); padding: 1px 4px; }
+#updated { font-size: 12px; margin-left: 8px; }
+
+/* Ticker tape */
+.tape { overflow: hidden; white-space: nowrap; background: #0a0a0a; border-bottom: 1px solid var(--line); }
+.tape-inner { display: inline-block; padding: 4px 0; animation: scroll 60s linear infinite; }
+.tape:hover .tape-inner { animation-play-state: paused; }
+.tape-item { margin: 0 18px; }
+.tape-item .t { color: var(--amber); font-weight: 600; margin-right: 6px; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.banner { margin: 8px; padding: 4px 8px; background: #2a1d00; color: var(--yellow); border: 1px solid var(--amber-dim); }
+
+/* Panels */
+.grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; padding: 6px; }
+.panel { background: var(--panel); border: 1px solid var(--line); min-width: 0; scroll-margin-top: 40px; }
+.panel.wide { grid-column: 1 / -1; }
+.panel.span2 { grid-column: span 2; }
+.panel > header { background: var(--hdr); color: var(--hdr-text); font-weight: 600; padding: 3px 8px;
+  font-size: 12px; letter-spacing: .5px; display: flex; gap: 8px; align-items: baseline; }
+.panel > header .num { color: var(--amber); }
+.panel > header .dim { color: #9fb3d9; font-weight: 400; font-size: 11px; margin-left: auto; }
+.panel > :not(header) { margin-left: 8px; margin-right: 8px; }
+.txt { white-space: pre-line; margin-top: 8px; margin-bottom: 8px; }
+.sub { color: var(--amber); font-weight: 600; font-size: 11px; border-bottom: 1px solid var(--line); padding-bottom: 2px; margin-top: 10px; }
+
+/* Tables */
+.tbl { width: calc(100% - 16px); border-collapse: collapse; margin-top: 4px; margin-bottom: 6px; }
+.tbl th { color: var(--amber); font-weight: 600; font-size: 11px; text-align: right; padding: 3px 6px;
+  border-bottom: 1px solid var(--amber-dim); }
+.tbl th:first-child, .tbl th.left { text-align: left; }
+.tbl td { padding: 2px 6px; text-align: right; border-bottom: 1px solid #141414; white-space: nowrap; }
+.tbl td:first-child { text-align: left; color: var(--amber); font-weight: 600; }
+.tbl tr:hover td { background: #101a2e; }
+.tbl td.sp, .tbl th.sp { width: 90px; }
+.tbl td.sp svg { display: block; width: 90px; height: 16px; }
+.tbl.feed td { white-space: normal; }
+.tbl.feed td.left { text-align: left; color: var(--text); }
+.tbl.feed td:first-child { color: var(--dim); font-weight: 400; }
+
+.eco { list-style: none; padding: 0; margin-top: 4px; }
+.eco li { padding: 2px 0; border-bottom: 1px solid #141414; }
+.eco .hi { color: var(--down); font-weight: 700; } .eco .md { color: var(--amber); font-weight: 700; }
+
+/* Coffee */
+.cafe > header { background: #5a3200; }
+.cafe .topic { color: var(--yellow); font-weight: 700; font-size: 14px; margin: 8px 0 4px; }
+.cafe .lbl { color: var(--amber); font-size: 11px; font-weight: 600; margin-top: 8px; }
+.cafe ul { margin: 2px 0; padding-left: 16px; }
+.cafe .q { margin: 8px 0; padding: 6px 8px; border: 1px solid var(--amber-dim); background: #140c00; color: var(--yellow); }
+
+/* Sectors */
+.sectors { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; padding: 6px 0 8px; }
+.sector { border: 1px solid var(--line); padding: 6px 8px; }
+.sector h4 { margin: 0 0 4px; color: var(--amber); font-size: 12px; }
+.sector p { margin: 0; white-space: pre-line; }
+.sector.quiet { opacity: .45; }
+
+.tag { font-weight: 700; padding: 0 4px; }
+.tag.insider_buy { background: var(--up); color: #000; }
+.tag.insider_sale { background: var(--down); color: #000; }
+.tag.stake { background: var(--cyan); color: #000; }
+.tag.volume { background: var(--yellow); color: #000; }
+
+footer { color: var(--dim); font-size: 11px; padding: 6px 10px 20px; border-top: 1px solid var(--line); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; }
+  .panel.span2 { grid-column: auto; }
+  .clocks { gap: 10px; font-size: 12px; }
+  .tbl td.sp, .tbl th.sp { display: none; }
+}

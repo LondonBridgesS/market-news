@@ -1,0 +1,41 @@
+{
+  "sample": true,
+  "updated_at": "2026-12-14T08:23+08:00",
+  "events": [
+    {
+      "type": "insider_buy",
+      "ticker": "NET",
+      "who": "Example Director",
+      "role": "Director",
+      "shares": 2000,
+      "value_usd": 220000,
+      "filed": "2026-12-11",
+      "url": ""
+    },
+    {
+      "type": "insider_sale",
+      "ticker": "CRWD",
+      "who": "Example Officer",
+      "role": "CFO",
+      "shares": 5000,
+      "value_usd": 1900000,
+      "planned": true,
+      "filed": "2026-12-10",
+      "url": ""
+    },
+    {
+      "type": "volume",
+      "ticker": "XBI",
+      "ratio": 2.3,
+      "change_pct": 3.1,
+      "filed": "2026-12-10"
+    },
+    {
+      "type": "stake",
+      "ticker": "IBM",
+      "form": "SCHEDULE 13G/A",
+      "filed": "2026-12-09",
+      "url": ""
+    }
+  ]
+}
