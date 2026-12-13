@@ -65,12 +65,18 @@ def send_telegram(messages: list[str], dry_run: bool = False) -> None:
             continue
         for chunk in _split(msg, 3900):
             for attempt in range(3):
-                r = requests.post(
-                    f"https://api.telegram.org/bot{token}/sendMessage",
-                    json={"chat_id": chat_id, "text": chunk, "parse_mode": "HTML",
-                          "disable_web_page_preview": True},
-                    timeout=20,
-                )
+                try:
+                    r = requests.post(
+                        f"https://api.telegram.org/bot{token}/sendMessage",
+                        json={"chat_id": chat_id, "text": chunk, "parse_mode": "HTML",
+                              "disable_web_page_preview": True},
+                        timeout=20,
+                    )
+                except requests.RequestException as e:
+                    # The token is part of the URL, so never print the raw exception.
+                    print(f"Telegram network error ({type(e).__name__}), retrying")
+                    time.sleep(5)
+                    continue
                 if r.status_code == 429:
                     time.sleep(int(r.json().get("parameters", {}).get("retry_after", 5)))
                     continue

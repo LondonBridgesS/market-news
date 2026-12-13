@@ -1,0 +1,9 @@
+# Weekly PRs when a pinned package or action has a newer (or patched) version.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }

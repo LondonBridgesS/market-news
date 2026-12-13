@@ -77,17 +77,22 @@ Edit **`config.yaml`** to add or remove tickers, change sectors and news searche
 
 ## 🧪 Run locally
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 python -m tests.test_offline          # offline tests
+# update pins: edit requirements.in, then
+# uv pip compile requirements.in --python-version 3.12 --generate-hashes -o requirements.txt
 python -m src.brief --dry-run         # print the brief instead of sending
 python -m src.whales --dry-run
 ```
 
 ## 🔐 Security notes
-- API keys live only in GitHub encrypted secrets and are never committed.
-- Workflow inputs are passed through environment variables, not inlined into shell commands, to avoid script injection.
-- The dashboard inserts all text with `textContent`, so a malicious headline can't inject HTML/JS (XSS).
-- SEC requests are rate-limited (< 10/s) and identified with a User-Agent, as EDGAR's fair-access policy requires.
+- **Secrets:** API keys live only in GitHub encrypted Actions secrets, are masked in logs, and are given only to the single step that needs them. Nothing sensitive is ever written to `docs/data/`.
+- **Least privilege:** the default workflow token is read-only. Write access is granted per job, and the token is only handed to the final "save data" step (`persist-credentials: false`), so Python packages never see a git credential.
+- **Supply chain:** GitHub Actions are pinned to full commit SHAs, and every Python package (including dependencies of dependencies) is pinned to an exact version with SHA-256 hashes (`pip install --require-hashes`). Dependabot opens weekly PRs for updates.
+- **Injection:** workflow inputs go through environment variables, never inlined into shell. The bot never reads incoming Telegram messages (send-only), so there are no commands to abuse.
+- **XSS:** the dashboard inserts all text with `textContent`; Telegram output is HTML-escaped.
+- **Token hygiene:** network errors are logged without URLs (the Telegram token is part of the API URL).
+- **Repo settings to enable:** Settings → Advanced Security → turn on **Secret Protection + Push protection**, **Dependabot alerts**, **Dependabot security updates**. Account: enable **2FA**.
 
 ## 🩹 Troubleshooting
 - **No Telegram message:** open the failed run in the **Actions** tab and read the log. Check the secret names (exact spelling) and that you messaged your bot once.

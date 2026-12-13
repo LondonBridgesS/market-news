@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "47 23 * * 1-5"   # ~7:47am SGT Tue–Sat → morning recap (arrives ~8am)
     - cron: "47 12 * * 1-5"   # ~8:47pm SGT Mon–Fri → pre-US-open brief (arrives ~9pm)
-  workflow_dispatch:          # "Run workflow" button for testing
+  workflow_dispatch:          # "Run workflow" button (only repo writers can use it)
     inputs:
       edition:
         description: Which brief to send
@@ -12,8 +12,10 @@ on:
         options: [auto, morning, evening]
         default: auto
 
+# Security: least-privilege token, pinned actions (commit SHAs), hash-pinned
+# packages, secrets passed only to the step that needs them.
 permissions:
-  contents: write             # lets the bot save dashboard data back to the repo
+  contents: read
 
 concurrency:
   group: data-writes          # brief + whale jobs never push at the same time
@@ -23,28 +25,37 @@ jobs:
   brief:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false   # no git token left on disk for scripts/packages to find
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - name: Install pinned, hash-verified packages
+        run: pip install --require-hashes --no-deps -r requirements.txt
 
       - name: Build and send brief
         env:
-          EDITION: ${{ inputs.edition }}   # passed via env, not inlined (avoids injection)
+          EDITION: ${{ inputs.edition }}   # via env, never inlined (no script injection)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m src.brief --edition "${EDITION:-auto}"
 
       - name: Save dashboard data
+        env:
+          GH_TOKEN: ${{ github.token }}   # only this step can push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet && exit 0
           git commit -m "data: brief $(date -u +%Y-%m-%dT%H:%M)"
-          git pull --rebase
-          git push
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" pull --rebase origin main
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
