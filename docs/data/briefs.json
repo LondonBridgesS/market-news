@@ -10,5 +10,38 @@
       "energy": "🛢️ Energy & Commodities",
       "rates": "🏦 Rates, Fed & Dollar"
     }
+  },
+  {
+    "edition": "morning",
+    "generated_at": "2026-12-13T20:15+08:00",
+    "brief": {
+      "pulse": "NQ jumped 1.18% to 26322.5, leading US equities higher as the VIX dropped 11.36% to 23.25. A steep 5.75% tumble in crude oil and lower bond yields eased pressure on growth stocks, though the Dow fell 0.31%. With no major US economic events on the calendar over the next 30 hours, NQ is likely to trade primarily on technical levels and sector rotation.",
+      "sectors": {
+        "tech_ai": "Tech rallied as lower yields supported multiples. Attention focused on valuation debates across chipmakers, with TSMC highlighted at a 14.5x price-to-earnings ratio compared to Nvidia and Broadcom heading into 2027. SK hynix won recognition at the GSA Awards.",
+        "cyber": "Cybersecurity stocks lagged the broader tech rally. Cloudflare dropped 6.48% to 309.43 despite releasing its Clef 2 model on Workers AI and getting a 500 dollar target from Jefferies. CrowdStrike fell 1.35% amid discussions around post-quantum cryptography.",
+        "biotech": "Eli Lilly won FDA approval for its GLP-1 diabetes pill Foundayo, sparking comparisons to existing injectable treatments. The FDA also cleared a phone app for schizophrenia symptoms. The biotech tracker XBI held steady, slipping just 0.10% to 156.33.",
+        "energy": "Crude oil tumbled 5.75% to 77.20 dollars, which helped equities rebound across the board. Survey data showed US chief financial officers have mostly absorbed recent energy price shocks, while home heating oil prices continued to decrease.",
+        "rates": "The 10-year Treasury yield slipped 4.6 basis points to 4.88%, and the US dollar index eased 0.15% to 105.51. Markets continue to assess the Federal Reserve's economic projections and signals pointing to potential additional rate hikes in 2027."
+      },
+      "watchlist": "QQQ gained 1.26% to 640.57, outperforming VOO which rose 0.26%. SCHD fell 0.96% to 34.02. Individual tech holdings declined: Cloudflare fell 6.48%, CrowdStrike dipped 1.35%, and IBM dropped 1.11% to 275.30 following executive commentary regarding future GPU chip supply.",
+      "world": "Canada and India reached a major trade pact to cut or remove most bilateral tariffs, offering farm concessions and investment pledges. Meanwhile, world leaders prepared for the G20 summit in Florida, and discussions continued around Venezuelan oil output.",
+      "coffee": {
+        "topic": "Canada and India Finalize Landmark Trade Agreement",
+        "whats_happening": "Canada and India clinched a bilateral trade agreement aimed at eliminating or lowering nearly all trade tariffs between the two countries. The deal includes major farm tariff concessions and significant mutual investment commitments.",
+        "perspectives": [
+          "Backers emphasize that the pact diversifies trade partnerships and lessens economic dependence on the United States.",
+          "Skeptics worry domestic agricultural sectors may face stiff import competition due to the tariff concessions."
+        ],
+        "question": "Will bilateral deals outside traditional US channels permanently alter international trade alliances?",
+        "watch_for": "Implementation timelines for the agricultural tariff cuts and initial cross-border investment flows."
+      }
+    },
+    "sector_titles": {
+      "tech_ai": "🤖 Tech & AI / Semis",
+      "cyber": "🔐 Cybersecurity & Data Security",
+      "biotech": "🧬 Healthcare & Biotech",
+      "energy": "🛢️ Energy & Commodities",
+      "rates": "🏦 Rates, Fed & Dollar"
+    }
   }
 ]
