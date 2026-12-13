@@ -1,41 +1,76 @@
 {
-  "sample": true,
-  "updated_at": "2026-12-14T08:23+08:00",
+  "updated_at": "2026-12-13T22:21+08:00",
   "events": [
     {
-      "type": "insider_buy",
-      "ticker": "NET",
-      "who": "Example Director",
-      "role": "Director",
-      "shares": 2000,
-      "value_usd": 220000,
+      "type": "insider_sale",
+      "ticker": "CRWD",
+      "who": "Kurtz George",
+      "role": "Director, PRESIDENT AND CEO",
+      "shares": 10000,
+      "avg_price": 239.45,
+      "value_usd": 2394547,
+      "planned": true,
+      "trade_date": "2026-12-10",
       "filed": "2026-12-11",
-      "url": ""
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000229/0001778564-26-000229-index.htm",
+      "id": "0001778564-26-000229insider_sale",
+      "seen_at": "2026-12-13T22:21+08:00"
     },
     {
       "type": "insider_sale",
       "ticker": "CRWD",
-      "who": "Example Officer",
-      "role": "CFO",
-      "shares": 5000,
-      "value_usd": 1900000,
+      "who": "Kurtz George",
+      "role": "Director, PRESIDENT AND CEO",
+      "shares": 20000,
+      "avg_price": 253.78,
+      "value_usd": 5075540,
       "planned": true,
+      "trade_date": "2026-12-08",
       "filed": "2026-12-10",
-      "url": ""
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000227/0001778564-26-000227-index.htm",
+      "id": "0001778564-26-000227insider_sale",
+      "seen_at": "2026-12-13T22:21+08:00"
     },
     {
-      "type": "volume",
-      "ticker": "XBI",
-      "ratio": 2.3,
-      "change_pct": 3.1,
-      "filed": "2026-12-10"
+      "type": "insider_sale",
+      "ticker": "NET",
+      "who": "Zatlyn Michelle",
+      "role": "Director, President and Board Co-Chair",
+      "shares": 16292,
+      "avg_price": 351.47,
+      "value_usd": 5726153,
+      "planned": true,
+      "trade_date": "2026-12-10",
+      "filed": "2026-12-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477333/000110465926136349/0001104659-26-136349-index.htm",
+      "id": "0001104659-26-136349insider_sale",
+      "seen_at": "2026-12-13T22:21+08:00"
     },
     {
-      "type": "stake",
-      "ticker": "IBM",
-      "form": "SCHEDULE 13G/A",
-      "filed": "2026-12-09",
-      "url": ""
+      "type": "insider_sale",
+      "ticker": "NET",
+      "who": "Zatlyn Michelle",
+      "role": "Director, President and Board Co-Chair",
+      "shares": 115720,
+      "avg_price": 258.4,
+      "value_usd": 29901855,
+      "planned": true,
+      "trade_date": "2026-12-08",
+      "filed": "2026-12-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477333/000110465926136348/0001104659-26-136348-index.htm",
+      "id": "0001104659-26-136348insider_sale",
+      "seen_at": "2026-12-13T22:21+08:00"
     }
-  ]
+  ],
+  "seen": [
+    "0001104659-26-136348",
+    "0001778564-26-000227",
+    "0001778564-26-000229",
+    "0001875415-26-000006",
+    "0001104659-26-136349",
+    "0001778610-26-000028"
+  ],
+  "volume_alerted": {
+    "2026-12-13": []
+  }
 }
