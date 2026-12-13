@@ -1,0 +1,14 @@
+[
+  {
+    "edition": "morning",
+    "generated_at": "2026-12-13T20:06+08:00",
+    "brief": null,
+    "sector_titles": {
+      "tech_ai": "🤖 Tech & AI / Semis",
+      "cyber": "🔐 Cybersecurity & Data Security",
+      "biotech": "🧬 Healthcare & Biotech",
+      "energy": "🛢️ Energy & Commodities",
+      "rates": "🏦 Rates, Fed & Dollar"
+    }
+  }
+]
