@@ -5,6 +5,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -94,11 +95,48 @@ def _split(text: str, limit: int) -> list[str]:
 
 
 # ── Gemini ──────────────────────────────────────────────────
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _version_key(name: str):
+    nums = re.findall(r"\d+(?:\.\d+)?", name)
+    return float(nums[0]) if nums else 0.0
+
+
+def pick_flash_model(key: str) -> str | None:
+    """Ask Google which models exist and pick the newest stable 'Flash' text model."""
+    r = requests.get(f"{GEMINI_BASE}/models", headers={"x-goog-api-key": key},
+                     params={"pageSize": 1000}, timeout=30)
+    r.raise_for_status()
+    skip = ("lite", "image", "tts", "audio", "live", "embedding", "thinking", "exp", "8b")
+    names = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    flash = [n for n in names if "flash" in n and not any(s in n for s in skip)]
+    if not flash:
+        return None
+    stable = [n for n in flash if "preview" not in n] or flash
+    return max(stable, key=lambda n: (_version_key(n), "latest" not in n, -len(n)))
+
+
 def gemini_json(prompt: str, model: str) -> dict:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    try:
+        return _gemini_call(prompt, model, key)
+    except requests.HTTPError as e:
+        if e.response is None or e.response.status_code != 404:
+            raise
+        fallback = pick_flash_model(key)
+        if not fallback or fallback == model:
+            raise
+        print(f"[gemini] model '{model}' not found, using '{fallback}' instead "
+              f"(update gemini_model in config.yaml)")
+        return _gemini_call(prompt, fallback, key)
+
+
+def _gemini_call(prompt: str, model: str, key: str) -> dict:
+    url = f"{GEMINI_BASE}/models/{model}:generateContent"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6},

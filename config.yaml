@@ -5,7 +5,8 @@
 
 # Google AI Studio model name. If Google retires it, swap in the
 # current "Flash" model name shown at https://aistudio.google.com
-gemini_model: gemini-2.5-flash
+# (if the name stops working, the bot auto-picks the newest Flash model)
+gemini_model: gemini-flash-latest
 
 # Numbers shown at the top of every brief (label: Yahoo symbol)
 markets:
