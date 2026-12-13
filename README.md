@@ -20,6 +20,30 @@ docs/                          dashboard (GitHub Pages) + data/*.json
 tests/test_offline.py          offline tests (no network needed)
 ```
 
+## 🏗 Architecture
+
+**Live dashboard:** https://londonbridgess.github.io/market-news/
+
+```mermaid
+flowchart LR
+    subgraph Actions[GitHub Actions - cron]
+        B[brief.py]
+        W[whales.py]
+    end
+    Y[Yahoo Finance prices] --> B
+    N[RSS headlines + economic calendar] --> B
+    B --> G[Gemini API]
+    G --> B
+    B --> T[Telegram bot - send only]
+    E[SEC EDGAR: Form 4, 13D/13G] --> W
+    W --> T
+    B --> D[(docs/data/*.json)]
+    W --> D
+    D --> P[GitHub Pages dashboard]
+```
+
+**Security:** least-privilege tokens, SHA-pinned Actions and hash-pinned dependencies (details in the 🔐 Security notes section below).
+
 ---
 
 ## ⚙️ Setup (about 20 minutes, works on a Chromebook)
