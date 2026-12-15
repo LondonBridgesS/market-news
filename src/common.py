@@ -109,52 +109,74 @@ def _version_key(name: str):
     return float(nums[0]) if nums else 0.0
 
 
-def pick_flash_model(key: str) -> str | None:
-    """Ask Google which models exist and pick the newest stable 'Flash' text model."""
+def list_models(key: str) -> list[str]:
     r = requests.get(f"{GEMINI_BASE}/models", headers={"x-goog-api-key": key},
                      params={"pageSize": 1000}, timeout=30)
     r.raise_for_status()
-    skip = ("lite", "image", "tts", "audio", "live", "embedding", "thinking", "exp", "8b")
-    names = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
-             if "generateContent" in m.get("supportedGenerationMethods", [])]
-    flash = [n for n in names if "flash" in n and not any(s in n for s in skip)]
-    if not flash:
+    return [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+            if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+
+def pick_flash_model(key: str, lite: bool = False) -> str | None:
+    """Pick the newest stable 'Flash' (or 'Flash-Lite') text model Google offers."""
+    skip = ("image", "tts", "audio", "live", "embedding", "thinking", "exp", "8b")
+    names = [n for n in list_models(key) if "flash" in n and not any(s in n for s in skip)]
+    names = [n for n in names if ("lite" in n) == lite]
+    if not names:
         return None
-    stable = [n for n in flash if "preview" not in n] or flash
+    stable = [n for n in names if "preview" not in n] or names
     return max(stable, key=lambda n: (_version_key(n), "latest" not in n, -len(n)))
 
 
 def gemini_json(prompt: str, model: str) -> dict:
+    """Try the configured model, then the newest Flash, then the faster Flash-Lite."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
-    try:
-        return _gemini_call(prompt, model, key)
-    except requests.HTTPError as e:
-        if e.response is None or e.response.status_code != 404:
-            raise
-        fallback = pick_flash_model(key)
-        if not fallback or fallback == model:
-            raise
-        print(f"[gemini] model '{model}' not found, using '{fallback}' instead "
-              f"(update gemini_model in config.yaml)")
-        return _gemini_call(prompt, fallback, key)
+    tried, candidates = set(), [lambda: model, lambda: pick_flash_model(key),
+                                lambda: pick_flash_model(key, lite=True)]
+    last_err = None
+    for get_name in candidates:
+        try:
+            name = get_name()
+        except Exception as e:
+            last_err = e
+            continue
+        if not name or name in tried:
+            continue
+        tried.add(name)
+        try:
+            result = _gemini_call(prompt, name, key)
+            print(f"[gemini] ok with {name}")
+            return result
+        except Exception as e:
+            last_err = e
+            print(f"[gemini] {name} failed: {type(e).__name__}: {str(e)[:200]}")
+    raise RuntimeError(f"all Gemini models failed ({last_err})")
 
 
 def _gemini_call(prompt: str, model: str, key: str) -> dict:
     url = f"{GEMINI_BASE}/models/{model}:generateContent"
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.6},
-    }
-    last_err = None
-    for attempt in range(4):
-        r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=120)
+    config = {"responseMimeType": "application/json", "temperature": 0.6,
+              # A news summary doesn't need long "thinking"; this keeps replies fast.
+              "thinkingConfig": {"thinkingBudget": 0}}
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": config}
+    for attempt in range(3):
+        try:
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=(10, 90))
+        except (requests.Timeout, requests.ConnectionError) as e:
+            print(f"[gemini] {model} attempt {attempt + 1}: {type(e).__name__}, retrying")
+            time.sleep(5)
+            continue
+        if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in config:
+            config.pop("thinkingConfig")  # model doesn't accept this setting; retry without it
+            continue
         if r.status_code in (429, 500, 502, 503, 504):
-            last_err = f"{r.status_code}: {r.text[:200]}"
+            print(f"[gemini] {model} attempt {attempt + 1}: HTTP {r.status_code}, retrying")
             time.sleep(15 * (attempt + 1))
             continue
         r.raise_for_status()
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        parts = r.json()["candidates"][0]["content"]["parts"]
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         return json.loads(text)
-    raise RuntimeError(f"Gemini failed after retries ({last_err})")
+    raise RuntimeError(f"{model}: no answer after 3 attempts")

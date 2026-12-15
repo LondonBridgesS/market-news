@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 
 from . import market_data, news
@@ -66,10 +67,28 @@ EVENING = ("EVENING brief (~9pm SGT): pre-US-open. Focus on pre-market/futures m
            "today's US economic data and what to expect at the 10:30pm SGT open (9:30pm during US summer time).")
 
 
-def pick_edition(arg: str) -> str:
+def pick_edition(arg: str, cron: str = "") -> str:
     if arg in ("morning", "evening"):
         return arg
+    if cron:  # a scheduled run knows which timer fired, even if GitHub starts it late
+        return "morning" if cron.split()[1] == "23" else "evening"
     return "morning" if now_sgt().hour < 15 else "evening"
+
+
+def minutes_late(cron: str) -> float:
+    """How long after its scheduled UTC time this run actually started."""
+    minute, hour = (int(x) for x in cron.split()[:2])
+    now = dt.datetime.now(dt.timezone.utc)
+    due = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if due > now:
+        due -= dt.timedelta(days=1)
+    return (now - due).total_seconds() / 60
+
+
+def already_sent(history: list, edition: str) -> bool:
+    today = now_sgt().date().isoformat()
+    return any(b.get("edition") == edition and str(b.get("generated_at", "")).startswith(today)
+               for b in history)
 
 
 def _headlines(items: list[dict], limit: int = 12) -> str:
@@ -193,14 +212,26 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--edition", default="auto", choices=["auto", "morning", "evening"])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cron", default="", help="cron line that triggered this run (set by GitHub)")
+    ap.add_argument("--max-late", type=int, default=180, help="skip scheduled runs later than this (min)")
+    ap.add_argument("--dedupe", action="store_true", help="skip if this edition was already sent today")
     args = ap.parse_args()
 
     cfg = load_config()
-    edition = pick_edition(args.edition)
+    edition = pick_edition(args.edition, args.cron)
     print(f"Edition: {edition}")
+    if args.cron:
+        late = minutes_late(args.cron)
+        print(f"Scheduled run started {late:.0f} min late")
+        if late > args.max_late:
+            print("Too late to be useful, skipping this brief.")
+            return
 
     data = gather_data(cfg)
     history = load_json("briefs.json", [])
+    if (args.dedupe or args.cron) and already_sent(history, edition):
+        print(f"{edition} brief already sent today, skipping.")
+        return
     morning_coffee = next((b["brief"].get("coffee") for b in reversed(history)
                            if b.get("edition") == "morning" and b.get("brief")), None)
 

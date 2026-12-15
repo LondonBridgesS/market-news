@@ -41,10 +41,11 @@ jobs:
       - name: Build and send brief
         env:
           EDITION: ${{ inputs.edition }}   # via env, never inlined (no script injection)
+          CRON: ${{ github.event.schedule }}  # which timer fired (empty for manual runs)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m src.brief --edition "${EDITION:-auto}"
+        run: python -m src.brief --edition "${EDITION:-auto}" ${CRON:+--cron "$CRON"}
 
       - name: Save dashboard data
         env:
