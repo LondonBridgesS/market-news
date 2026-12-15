@@ -129,30 +129,32 @@ def pick_flash_model(key: str, lite: bool = False) -> str | None:
 
 
 def gemini_json(prompt: str, model: str) -> dict:
-    """Try the configured model, then the newest Flash, then the faster Flash-Lite."""
+    """Try the configured model, then every other Flash model (newest first) until one answers."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set")
-    tried, candidates = set(), [lambda: model, lambda: pick_flash_model(key),
-                                lambda: pick_flash_model(key, lite=True)]
-    last_err = None
-    for get_name in candidates:
-        try:
-            name = get_name()
-        except Exception as e:
-            last_err = e
+    order = [model]
+    try:
+        skip = ("image", "tts", "audio", "live", "embedding", "exp", "8b")
+        flash = [n for n in list_models(key) if "flash" in n and not any(x in n for x in skip)]
+        # stable before preview, full Flash before Lite, newest first
+        flash.sort(key=lambda n: ("preview" in n, "lite" in n, -_version_key(n), "latest" in n))
+        order += flash
+    except Exception as e:
+        print(f"[gemini] could not list models: {e}")
+    tried, last_err = [], None
+    for name in order:
+        if name in tried or len(tried) >= 6:
             continue
-        if not name or name in tried:
-            continue
-        tried.add(name)
+        tried.append(name)
         try:
             result = _gemini_call(prompt, name, key)
             print(f"[gemini] ok with {name}")
             return result
         except Exception as e:
             last_err = e
-            print(f"[gemini] {name} failed: {type(e).__name__}: {str(e)[:200]}")
-    raise RuntimeError(f"all Gemini models failed ({last_err})")
+            print(f"[gemini] {name} failed: {str(e)[:300]}")
+    raise RuntimeError(f"all Gemini models failed, tried {tried} ({last_err})")
 
 
 def _gemini_call(prompt: str, model: str, key: str) -> dict:
@@ -163,20 +165,22 @@ def _gemini_call(prompt: str, model: str, key: str) -> dict:
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": config}
     for attempt in range(3):
         try:
-            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=(10, 90))
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=(10, 75))
         except (requests.Timeout, requests.ConnectionError) as e:
-            print(f"[gemini] {model} attempt {attempt + 1}: {type(e).__name__}, retrying")
-            time.sleep(5)
+            print(f"[gemini] {model} attempt {attempt + 1}: {type(e).__name__}")
             continue
-        if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in config:
-            config.pop("thinkingConfig")  # model doesn't accept this setting; retry without it
+        if r.ok:
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            return json.loads(text)
+        detail = r.text[:250].replace("\n", " ")
+        print(f"[gemini] {model} attempt {attempt + 1}: HTTP {r.status_code} {detail}")
+        if r.status_code == 400 and "thinkingConfig" in config:
+            config.pop("thinkingConfig")  # this model rejects the setting; retry without it
             continue
         if r.status_code in (429, 500, 502, 503, 504):
-            print(f"[gemini] {model} attempt {attempt + 1}: HTTP {r.status_code}, retrying")
-            time.sleep(15 * (attempt + 1))
+            if attempt < 2:
+                time.sleep(10 * (attempt + 1))
             continue
-        r.raise_for_status()
-        parts = r.json()["candidates"][0]["content"]["parts"]
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-        return json.loads(text)
-    raise RuntimeError(f"{model}: no answer after 3 attempts")
+        raise RuntimeError(f"HTTP {r.status_code}")
+    raise RuntimeError("no answer after 3 attempts")
