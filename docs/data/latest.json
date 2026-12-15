@@ -1,12 +1,12 @@
 {
   "edition": "evening",
-  "generated_at": "2026-12-15T18:23+08:00",
+  "generated_at": "2026-12-15T18:32+08:00",
   "market": {
     "futures": [
       {
         "label": "NQ",
         "symbol": "NQ=F",
-        "last": 26381.5,
+        "last": 26375.5,
         "as_of": "2026-12-15",
         "closes": [
           27075.5,
@@ -28,16 +28,16 @@
           26015.0,
           26322.5,
           25987.25,
-          26381.5
+          26375.5
         ],
-        "change_pct": 1.52,
-        "volume": 77960,
+        "change_pct": 1.49,
+        "volume": 79060,
         "avg_volume_20d": 853937
       },
       {
         "label": "ES",
         "symbol": "ES=F",
-        "last": 7087.25,
+        "last": 7086.5,
         "as_of": "2026-12-15",
         "closes": [
           7359.0,
@@ -59,16 +59,16 @@
           7053.0,
           7068.75,
           6991.75,
-          7087.25
+          7086.5
         ],
-        "change_pct": 1.37,
-        "volume": 194237,
+        "change_pct": 1.36,
+        "volume": 196882,
         "avg_volume_20d": 1943804
       },
       {
         "label": "YM",
         "symbol": "YM=F",
-        "last": 49190.0,
+        "last": 49185.0,
         "as_of": "2026-12-15",
         "closes": [
           50815.0,
@@ -90,16 +90,16 @@
           49184.0,
           49032.0,
           48558.0,
-          49190.0
+          49185.0
         ],
-        "change_pct": 1.3,
-        "volume": 12400,
+        "change_pct": 1.29,
+        "volume": 12536,
         "avg_volume_20d": 89481
       },
       {
         "label": "RTY",
         "symbol": "RTY=F",
-        "last": 2653.0,
+        "last": 2652.4,
         "as_of": "2026-12-15",
         "closes": [
           2711.2,
@@ -121,10 +121,10 @@
           2655.1,
           2646.4,
           2623.2,
-          2653.0
+          2652.4
         ],
-        "change_pct": 1.14,
-        "volume": 16022,
+        "change_pct": 1.11,
+        "volume": 16455,
         "avg_volume_20d": 221085
       }
     ],
@@ -132,7 +132,7 @@
       {
         "label": "VIX",
         "symbol": "^VIX",
-        "last": 23.66,
+        "last": 23.9,
         "as_of": "2026-12-15",
         "closes": [
           24.56,
@@ -154,9 +154,9 @@
           26.23,
           23.25,
           24.61,
-          23.66
+          23.9
         ],
-        "change_pct": -3.86
+        "change_pct": -2.89
       },
       {
         "label": "US10Y",
@@ -219,7 +219,7 @@
       {
         "label": "Gold",
         "symbol": "GC=F",
-        "last": 3727.5,
+        "last": 3727.9,
         "as_of": "2026-12-15",
         "closes": [
           3864.2,
@@ -241,10 +241,10 @@
           3745.8,
           3743.7,
           3689.6,
-          3727.5
+          3727.9
         ],
-        "change_pct": 1.03,
-        "volume": 33642,
+        "change_pct": 1.04,
+        "volume": 33879,
         "avg_volume_20d": 181988
       },
       {
@@ -275,13 +275,13 @@
           42.96
         ],
         "change_pct": 2.94,
-        "volume": 11060,
+        "volume": 11116,
         "avg_volume_20d": 3158
       },
       {
         "label": "Oil",
         "symbol": "CL=F",
-        "last": 76.95,
+        "last": 76.9,
         "as_of": "2026-12-15",
         "closes": [
           86.01,
@@ -303,10 +303,10 @@
           81.91,
           77.2,
           77.52,
-          76.95
+          76.9
         ],
-        "change_pct": -0.74,
-        "volume": 29996,
+        "change_pct": -0.8,
+        "volume": 30238,
         "avg_volume_20d": 225040
       }
     ],
