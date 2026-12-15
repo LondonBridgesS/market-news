@@ -1,12 +1,12 @@
 {
   "edition": "evening",
-  "generated_at": "2026-12-15T18:32+08:00",
+  "generated_at": "2026-12-15T18:39+08:00",
   "market": {
     "futures": [
       {
         "label": "NQ",
         "symbol": "NQ=F",
-        "last": 26375.5,
+        "last": 26375.0,
         "as_of": "2026-12-15",
         "closes": [
           27075.5,
@@ -28,16 +28,16 @@
           26015.0,
           26322.5,
           25987.25,
-          26375.5
+          26375.0
         ],
         "change_pct": 1.49,
-        "volume": 79060,
+        "volume": 80316,
         "avg_volume_20d": 853937
       },
       {
         "label": "ES",
         "symbol": "ES=F",
-        "last": 7086.5,
+        "last": 7085.5,
         "as_of": "2026-12-15",
         "closes": [
           7359.0,
@@ -59,16 +59,16 @@
           7053.0,
           7068.75,
           6991.75,
-          7086.5
+          7085.5
         ],
-        "change_pct": 1.36,
-        "volume": 196882,
+        "change_pct": 1.34,
+        "volume": 199387,
         "avg_volume_20d": 1943804
       },
       {
         "label": "YM",
         "symbol": "YM=F",
-        "last": 49185.0,
+        "last": 49181.0,
         "as_of": "2026-12-15",
         "closes": [
           50815.0,
@@ -90,16 +90,16 @@
           49184.0,
           49032.0,
           48558.0,
-          49185.0
+          49181.0
         ],
-        "change_pct": 1.29,
-        "volume": 12536,
+        "change_pct": 1.28,
+        "volume": 12662,
         "avg_volume_20d": 89481
       },
       {
         "label": "RTY",
         "symbol": "RTY=F",
-        "last": 2652.4,
+        "last": 2652.3,
         "as_of": "2026-12-15",
         "closes": [
           2711.2,
@@ -121,10 +121,10 @@
           2655.1,
           2646.4,
           2623.2,
-          2652.4
+          2652.3
         ],
         "change_pct": 1.11,
-        "volume": 16455,
+        "volume": 16860,
         "avg_volume_20d": 221085
       }
     ],
@@ -132,7 +132,7 @@
       {
         "label": "VIX",
         "symbol": "^VIX",
-        "last": 23.9,
+        "last": 23.97,
         "as_of": "2026-12-15",
         "closes": [
           24.56,
@@ -154,9 +154,9 @@
           26.23,
           23.25,
           24.61,
-          23.9
+          23.97
         ],
-        "change_pct": -2.89
+        "change_pct": -2.6
       },
       {
         "label": "US10Y",
@@ -219,7 +219,7 @@
       {
         "label": "Gold",
         "symbol": "GC=F",
-        "last": 3727.9,
+        "last": 3727.1,
         "as_of": "2026-12-15",
         "closes": [
           3864.2,
@@ -241,16 +241,16 @@
           3745.8,
           3743.7,
           3689.6,
-          3727.9
+          3727.1
         ],
-        "change_pct": 1.04,
-        "volume": 33879,
+        "change_pct": 1.02,
+        "volume": 34096,
         "avg_volume_20d": 181988
       },
       {
         "label": "Silver",
         "symbol": "SI=F",
-        "last": 42.96,
+        "last": 42.94,
         "as_of": "2026-12-15",
         "closes": [
           47.29,
@@ -272,16 +272,16 @@
           43.9,
           43.29,
           41.73,
-          42.96
+          42.94
         ],
-        "change_pct": 2.94,
-        "volume": 11116,
+        "change_pct": 2.9,
+        "volume": 11190,
         "avg_volume_20d": 3158
       },
       {
         "label": "Oil",
         "symbol": "CL=F",
-        "last": 76.9,
+        "last": 76.73,
         "as_of": "2026-12-15",
         "closes": [
           86.01,
@@ -303,10 +303,10 @@
           81.91,
           77.2,
           77.52,
-          76.9
+          76.73
         ],
-        "change_pct": -0.8,
-        "volume": 30238,
+        "change_pct": -1.02,
+        "volume": 31232,
         "avg_volume_20d": 225040
       }
     ],
@@ -546,7 +546,28 @@
       "previous": "0.2%"
     }
   ],
-  "brief": null,
+  "brief": {
+    "pulse": "US index futures are bouncing strongly tonight ahead of the open, led by NQ up 1.49% to 26,375 and ES up 1.34%. Volatility is easing as the VIX drops 2.60% to 23.97.\nAll eyes are on the US wholesale inflation data (PPI) dropping at 9:30pm SGT.\nTraders are watching these inflation figures closely because unexpected price spikes could force the Federal Reserve to keep interest rates higher for longer, directly impacting tech valuations and NQ momentum.",
+    "sectors": {
+      "tech_ai": "Tech futures are recovering tonight after a sharp sell-off driven by Nvidia export controls and fears of slowing AI spending. However, lingering doubts about AI profitability and European equity pullbacks are keeping upside gains cautious.",
+      "cyber": "Cybersecurity remains a high-conviction space amid growing fears of AI-driven hacking. Cloudflare (NET) jumped after signing a massive $8.6 billion AI infrastructure deal and raising its revenue guidance. CrowdStrike (CRWD) fell 1.75% as traders digest platform security updates.",
+      "biotech": "Biotech stocks face pressure ahead of major FDA deadlines and drug trial data updates, with XBI down slightly by 0.28%. Meanwhile, new FDA approvals for drugs from Novartis and Saol offer targeted relief for specific pharma plays.",
+      "energy": "Oil prices fell over 1% toward $76.73 as traders focus on prospects of a global supply surplus in 2027, offsetting Middle East tension risks. Gold rebounded 1.02% to $3,727 as US Treasury yields dipped slightly.",
+      "rates": "US 10-year Treasury yields eased 2.4 basis points to 4.86% ahead of tonight's PPI inflation data. The market is also tracking fallout from a White House hearing regarding Federal Reserve Governor Lisa Cook, alongside ongoing fears of high interest rates."
+    },
+    "watchlist": "NQ is pointing to a higher open despite recent ETF pullbacks (QQQ -1.37%, VOO -1.14%). Cloudflare (NET) is leading watchlist gainers after securing a record $8.6B AI deal, while IBM fell 1.65% despite announcing new AI agent partnerships with Amazon. CrowdStrike (CRWD) dipped 1.75% amid broader sector volatility.",
+    "world": "The US signed major trade agreements with Vietnam and India aimed at slashing tariffs on American goods. \nGlobal markets remain cautious as institutions highlight economic risks for 2027, including high debt levels and ongoing geopolitical conflicts in Ukraine and the Middle East.",
+    "coffee": {
+      "topic": "Canada and India Trade Deal: The Shifting Bilateral Landscape",
+      "whats_happening": "While Canada and India advance bilateral commerce, the US has also stepped up direct deals with India and Vietnam to cut tariffs. Major powers are increasingly bypassing traditional multilateral frameworks in favor of targeted, one-on-one trade pacts.",
+      "perspectives": [
+        "Supporters argue bilateral deals offer faster, tailored economic wins without getting bogged down by global consensus.",
+        "Critics warn that a web of separate deals fragments global trade rules and weakens traditional international alliances."
+      ],
+      "question": "If major economies continually bypass global trade bodies for side deals, will international trade rules become obsolete?",
+      "watch_for": "Whether newly signed US trade deals prompt retaliatory tariffs or similar side agreements from rival trade blocs."
+    }
+  },
   "sector_titles": {
     "tech_ai": "🤖 Tech & AI / Semis",
     "cyber": "🔐 Cybersecurity & Data Security",
