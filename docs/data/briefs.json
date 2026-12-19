@@ -100,5 +100,38 @@
       "energy": "🛢️ Energy & Commodities",
       "rates": "🏦 Rates, Fed & Dollar"
     }
+  },
+  {
+    "edition": "morning",
+    "generated_at": "2026-12-19T10:52+08:00",
+    "brief": {
+      "pulse": "US index futures surged overnight, with NQ leading gains up 2.70% to 28126.0 and ES climbing 2.46% to 7373.0. Market volatility tumbled as the VIX dropped 14.67% to 17.39. Treasury yields were flat with the 10Y at 4.98%, while the US Dollar ticked up. There are no major US economic calendar events scheduled over the next 30 hours, leaving NQ trading primarily on technical momentum into the weekend.",
+      "sectors": {
+        "tech_ai": "",
+        "cyber": "",
+        "biotech": "",
+        "energy": "",
+        "rates": ""
+      },
+      "watchlist": "CrowdStrike (CRWD) rallied 5.82% to 255.14 following momentum coverage. Cloudflare (NET) gained 2.40% to 374.83 amid reports that an 8.6 billion dollar AI deal may involve OpenAI. IBM rose 2.13% to 276.58. Broad index ETFs advanced, with QQQ up 1.57% and VOO up 1.48%. Biotech lagged the broader market, with XBI falling 1.30% to 158.43 as investors monitor upcoming FDA deadlines.",
+      "world": "",
+      "coffee": {
+        "topic": "Concentration Risk in Mega-AI Partnerships",
+        "whats_happening": "Cloudflare is tied to an 8.6 billion dollar artificial intelligence deal that analysts suggest is likely with OpenAI. These massive arrangements drive huge revenue growth but tie vendor performance closely to a single customer.",
+        "perspectives": [
+          "Bulls believe securing major AI infrastructure deals confirms Cloudflare's core role in next-generation technology.",
+          "Skeptics argue relying heavily on one customer creates major business risks if the client changes providers or hits trouble."
+        ],
+        "question": "Does relying on one massive tech partner help or hurt an infrastructure provider over the long run?",
+        "watch_for": "Official confirmation of the partner behind Cloudflare's 8.6 billion dollar deal."
+      }
+    },
+    "sector_titles": {
+      "tech_ai": "🤖 Tech & AI / Semis",
+      "cyber": "🔐 Cybersecurity & Data Security",
+      "biotech": "🧬 Healthcare & Biotech",
+      "energy": "🛢️ Energy & Commodities",
+      "rates": "🏦 Rates, Fed & Dollar"
+    }
   }
 ]
